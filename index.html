@@ -1,8 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-view-mode="desktop">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=1280, initial-scale=1, minimum-scale=0.25, maximum-scale=3, user-scalable=yes">
+    <script>
+        (() => {
+            const viewport = document.querySelector('meta[name="viewport"]');
+            const screenWidth = Math.max(1, window.screen.width || window.innerWidth);
+            const scale = Math.min(1, screenWidth / 1280);
+            viewport.content = `width=1280, initial-scale=${scale.toFixed(3)}, minimum-scale=${(scale * 0.6).toFixed(3)}, maximum-scale=${(scale * 3).toFixed(3)}, user-scalable=yes`;
+        })();
+    </script>
     <meta name="description" content="Shayna Mae Del Valle is a Virtual Assistant specializing in general assistance, property management, B2B/B2C cold calling and appointment setting, funnel building, and GoHighLevel automation.">
     <meta name="keywords" content="Virtual Assistant, Property Management, B2B Cold Calling, B2C Cold Calling, Appointment Setting, Funnel Building, GoHighLevel Automation">
     <meta name="theme-color" content="#1a110d">
@@ -13,22 +21,6 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 </head>
 <body>
-    <header class="site-header">
-        <div class="container nav-wrap">
-            <a class="brand" href="#home" aria-label="Shy Del Valle, home">SHY<span>.</span></a>
-            <nav class="site-nav" aria-label="Main navigation">
-                <a href="#about">About</a>
-                <a href="#services">Services</a>
-                <a href="#skills">Skills</a>
-                <a href="#tools">Tools</a>
-                <a href="#work">Selected Work</a>
-                <a href="#experience">Experience</a>
-                <a href="#education">Education</a>
-                <a href="#contact">Contact</a>
-            </nav>
-        </div>
-    </header>
-
     <main>
         <section class="hero" id="home">
             <div class="container hero-grid">
@@ -419,6 +411,19 @@
         </section>
     </main>
 
+    <div class="view-controls" role="group" aria-label="View mode and zoom controls">
+        <div class="view-controls__modes" role="group" aria-label="View mode">
+            <button type="button" data-view-mode="desktop" aria-pressed="true">Desktop</button>
+            <button type="button" data-view-mode="phone" aria-pressed="false">Phone</button>
+        </div>
+        <div class="view-controls__zoom" role="group" aria-label="Page zoom">
+            <button type="button" data-view-zoom="out" aria-label="Zoom out">&minus;</button>
+            <output data-view-zoom-level aria-live="polite">100%</output>
+            <button type="button" data-view-zoom="in" aria-label="Zoom in">+</button>
+            <button type="button" data-view-zoom="reset" aria-label="Reset zoom">Fit</button>
+        </div>
+    </div>
+
     <footer class="site-footer">
         <div class="container footer-row">
             <p>© <span id="current-year">2026</span> Shy Del Valle. All rights reserved.</p>
@@ -712,27 +717,7 @@
             }
         });
 
-        const navLinks = Array.from(document.querySelectorAll('.site-nav a'));
-        const sections = document.querySelectorAll('main > section[id]');
-
         if ('IntersectionObserver' in window) {
-            const navObserver = new IntersectionObserver((entries) => {
-                const visibleSections = entries
-                    .filter(entry => entry.isIntersecting)
-                    .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-                if (!visibleSections.length) return;
-
-                const activeId = visibleSections[0].target.id;
-                navLinks.forEach(link => {
-                    const isActive = link.hash === `#${activeId}`;
-                    link.classList.toggle('active', isActive);
-                    if (isActive) link.setAttribute('aria-current', 'location');
-                    else link.removeAttribute('aria-current');
-                });
-            }, { rootMargin: '-20% 0px -65% 0px' });
-
-            sections.forEach(section => navObserver.observe(section));
-
             if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 const revealObserver = new IntersectionObserver((entries, observer) => {
                     entries.forEach(entry => {
@@ -748,6 +733,91 @@
                     revealObserver.observe(section);
                 });
             }
+        }
+
+        const viewportMeta = document.querySelector('meta[name="viewport"]');
+        const viewModeButtons = Array.from(document.querySelectorAll('.view-controls [data-view-mode]'));
+        const zoomOutButton = document.querySelector('[data-view-zoom="out"]');
+        const zoomInButton = document.querySelector('[data-view-zoom="in"]');
+        const zoomResetButton = document.querySelector('[data-view-zoom="reset"]');
+        const zoomLevel = document.querySelector('[data-view-zoom-level]');
+        let viewMode = 'desktop';
+        let zoomFactor = 1;
+        const minimumZoom = 0.6;
+        const maximumZoom = 3;
+        const hasNativeMobileViewport = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+            || (navigator.maxTouchPoints > 0 && window.screen.width < 1280);
+
+        function getBaseViewScale() {
+            if (viewMode === 'phone') return 1;
+            const screenWidth = Math.max(1, window.screen.width || window.innerWidth);
+            return Math.min(1, screenWidth / 1280);
+        }
+
+        function updateToolbarScale(pageScale) {
+            let actualScale = pageScale;
+            if (window.visualViewport && Math.abs(window.visualViewport.scale - 1) > 0.01) {
+                actualScale = window.visualViewport.scale;
+            } else if (window.innerWidth < 1280 && pageScale < 1) {
+                actualScale = 1;
+            }
+
+            const inverseScale = 1 / actualScale;
+            const screenWidth = Math.max(1, window.screen.width || window.innerWidth);
+            document.documentElement.style.setProperty('--view-inverse-scale', inverseScale);
+            document.documentElement.style.setProperty(
+                '--view-controls-max-width',
+                `${Math.max(240, (screenWidth - 16) * inverseScale)}px`
+            );
+        }
+
+        function updateViewSettings() {
+            const baseScale = getBaseViewScale();
+            const pageScale = baseScale * zoomFactor;
+            const viewportWidth = viewMode === 'desktop' ? '1280' : 'device-width';
+            const viewportContent = `width=${viewportWidth}, initial-scale=${pageScale.toFixed(3)}, minimum-scale=${(baseScale * minimumZoom).toFixed(3)}, maximum-scale=${(baseScale * maximumZoom).toFixed(3)}, user-scalable=yes`;
+            const useCssZoom = zoomFactor !== 1 && !hasNativeMobileViewport;
+
+            document.documentElement.dataset.viewMode = viewMode;
+            document.documentElement.dataset.pageZoomFallback = String(useCssZoom);
+            document.documentElement.style.setProperty('--view-zoom', useCssZoom ? zoomFactor : 1);
+            if (viewportMeta.content !== viewportContent) viewportMeta.content = viewportContent;
+            updateToolbarScale(pageScale);
+
+            viewModeButtons.forEach((button) => {
+                button.setAttribute('aria-pressed', String(button.dataset.viewMode === viewMode));
+            });
+            zoomOutButton.disabled = zoomFactor <= minimumZoom;
+            zoomInButton.disabled = zoomFactor >= maximumZoom;
+            zoomResetButton.disabled = zoomFactor === 1;
+            zoomLevel.textContent = `${Math.round(zoomFactor * 100)}%`;
+        }
+
+        viewModeButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                viewMode = button.dataset.viewMode;
+                zoomFactor = 1;
+                updateViewSettings();
+            });
+        });
+
+        zoomOutButton.addEventListener('click', () => {
+            zoomFactor = Math.max(minimumZoom, zoomFactor / 1.2);
+            updateViewSettings();
+        });
+        zoomInButton.addEventListener('click', () => {
+            zoomFactor = Math.min(maximumZoom, zoomFactor * 1.2);
+            updateViewSettings();
+        });
+        zoomResetButton.addEventListener('click', () => {
+            zoomFactor = 1;
+            updateViewSettings();
+        });
+
+        updateViewSettings();
+        window.addEventListener('resize', updateViewSettings);
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener('resize', updateViewSettings);
         }
 
     </script>
