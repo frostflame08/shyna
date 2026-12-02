@@ -94,19 +94,6 @@ summary:focus-visible {
     backdrop-filter: blur(12px);
 }
 
-.view-controls__modes,
-.view-controls__zoom {
-    display: flex;
-    min-width: 0;
-    align-items: center;
-    gap: calc(0.2rem * var(--view-inverse-scale));
-}
-
-.view-controls__zoom {
-    padding-left: calc(0.3rem * var(--view-inverse-scale));
-    border-left: 1px solid rgba(166, 106, 66, 0.3);
-}
-
 .view-controls button {
     display: inline-flex;
     min-width: calc(2rem * var(--view-inverse-scale));
@@ -130,11 +117,6 @@ summary:focus-visible {
     background: var(--cream);
 }
 
-.view-controls button[aria-pressed="true"] {
-    background: var(--espresso);
-    color: var(--ivory);
-}
-
 .view-controls button:focus-visible {
     outline: 2px solid var(--brown);
     outline-offset: 2px;
@@ -151,11 +133,7 @@ summary:focus-visible {
     font-variant-numeric: tabular-nums;
 }
 
-html[data-view-mode="desktop"] body {
-    overflow-x: auto;
-}
-
-html[data-page-zoom-fallback="true"] body {
+html[data-page-zoomed="true"] body {
     overflow-x: auto;
 }
 
@@ -1708,77 +1686,6 @@ body.workflow-modal-open {
 @media (max-width: 380px) {
     .hero h1 {
         font-size: 2.45rem;
-    }
-}
-
-@media (min-width: 701px) {
-    html[data-view-mode="phone"] {
-        --content-width: 390px;
-    }
-
-    html[data-view-mode="phone"] .container {
-        width: min(calc(100% - 2rem), var(--content-width));
-    }
-
-    html[data-view-mode="phone"] .about-grid,
-    html[data-view-mode="phone"] .skills-list,
-    html[data-view-mode="phone"] .project-grid,
-    html[data-view-mode="phone"] .card-grid,
-    html[data-view-mode="phone"] .tools-grid,
-    html[data-view-mode="phone"] .industry-list,
-    html[data-view-mode="phone"] .timeline-item {
-        grid-template-columns: 1fr;
-    }
-
-    html[data-view-mode="phone"] .hero {
-        min-height: 100svh;
-        padding: 1.5rem 0;
-    }
-
-    html[data-view-mode="phone"] .hero-content {
-        padding: 1.25rem;
-        border: 1px solid rgba(166, 106, 66, 0.24);
-        background: rgba(255, 250, 246, 0.96);
-    }
-
-    html[data-view-mode="phone"] .hero h1 {
-        font-size: clamp(2.45rem, 11vw, 3.8rem);
-    }
-
-    html[data-view-mode="phone"] .hero-specialties {
-        font-size: 0.75rem;
-    }
-
-    html[data-view-mode="phone"] .button-row .button {
-        flex: 1 1 100%;
-    }
-
-    html[data-view-mode="phone"] .page-section {
-        padding: 3.6rem 0;
-    }
-
-    html[data-view-mode="phone"] .timeline::before {
-        left: 0;
-    }
-
-    html[data-view-mode="phone"] .timeline-item {
-        gap: 0.25rem;
-        padding-left: 1.2rem;
-    }
-
-    html[data-view-mode="phone"] .timeline-item::before {
-        top: 1rem;
-        left: -4px;
-    }
-
-    html[data-view-mode="phone"] .contact-panel,
-    html[data-view-mode="phone"] .footer-row {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    html[data-view-mode="phone"] .contact-actions {
-        width: 100%;
     }
 }
 
