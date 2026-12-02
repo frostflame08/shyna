@@ -15,7 +15,7 @@
     <meta name="keywords" content="Virtual Assistant, Property Management, B2B Cold Calling, B2C Cold Calling, Appointment Setting, Funnel Building, GoHighLevel Automation">
     <meta name="theme-color" content="#1a110d">
     <title>Shayna Mae Del Valle | Virtual Assistant &amp; GoHighLevel Specialist</title>
-    <link rel="stylesheet" href="portfolio.css?v=zoom-controls">
+    <link rel="stylesheet" href="portfolio.css?v=remove-zoom-toolbar">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
@@ -411,13 +411,6 @@
         </section>
     </main>
 
-    <div class="view-controls" role="group" aria-label="Page zoom controls">
-        <button type="button" data-view-zoom="out" aria-label="Zoom out">&minus;</button>
-        <output data-view-zoom-level aria-live="polite">100%</output>
-        <button type="button" data-view-zoom="in" aria-label="Zoom in">+</button>
-        <button type="button" data-view-zoom="reset" aria-label="Reset zoom">Fit</button>
-    </div>
-
     <footer class="site-footer">
         <div class="container footer-row">
             <p>© <span id="current-year">2026</span> Shy Del Valle. All rights reserved.</p>
@@ -730,73 +723,18 @@
         }
 
         const viewportMeta = document.querySelector('meta[name="viewport"]');
-        const zoomOutButton = document.querySelector('[data-view-zoom="out"]');
-        const zoomInButton = document.querySelector('[data-view-zoom="in"]');
-        const zoomResetButton = document.querySelector('[data-view-zoom="reset"]');
-        const zoomLevel = document.querySelector('[data-view-zoom-level]');
-        let zoomFactor = 1;
-        const minimumZoom = 0.6;
-        const maximumZoom = 3;
-        const hasNativeMobileViewport = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
-            || (navigator.maxTouchPoints > 0 && window.screen.width < 1280);
 
-        function getBaseViewScale() {
+        function updateViewportScale() {
             const screenWidth = Math.max(1, window.screen.width || window.innerWidth);
-            return Math.min(1, screenWidth / 1280);
-        }
-
-        function updateToolbarScale(pageScale) {
-            let actualScale = pageScale;
-            if (window.visualViewport && Math.abs(window.visualViewport.scale - 1) > 0.01) {
-                actualScale = window.visualViewport.scale;
-            } else if (window.innerWidth < 1280 && pageScale < 1) {
-                actualScale = 1;
-            }
-
-            const inverseScale = 1 / actualScale;
-            const screenWidth = Math.max(1, window.screen.width || window.innerWidth);
-            document.documentElement.style.setProperty('--view-inverse-scale', inverseScale);
-            document.documentElement.style.setProperty(
-                '--view-controls-max-width',
-                `${Math.max(240, (screenWidth - 16) * inverseScale)}px`
-            );
-        }
-
-        function updateViewSettings() {
-            const baseScale = getBaseViewScale();
-            const pageScale = baseScale * zoomFactor;
-            const viewportContent = `width=1280, initial-scale=${pageScale.toFixed(3)}, minimum-scale=${(baseScale * minimumZoom).toFixed(3)}, maximum-scale=${(baseScale * maximumZoom).toFixed(3)}, user-scalable=yes`;
-            const useCssZoom = zoomFactor !== 1 && !hasNativeMobileViewport;
-
-            document.documentElement.dataset.pageZoomed = String(zoomFactor !== 1);
-            document.documentElement.dataset.pageZoomFallback = String(useCssZoom);
-            document.documentElement.style.setProperty('--view-zoom', useCssZoom ? zoomFactor : 1);
+            const baseScale = Math.min(1, screenWidth / 1280);
+            const viewportContent = `width=1280, initial-scale=${baseScale.toFixed(3)}, minimum-scale=${(baseScale * 0.6).toFixed(3)}, maximum-scale=${(baseScale * 3).toFixed(3)}, user-scalable=yes`;
             if (viewportMeta.content !== viewportContent) viewportMeta.content = viewportContent;
-            updateToolbarScale(pageScale);
-
-            zoomOutButton.disabled = zoomFactor <= minimumZoom;
-            zoomInButton.disabled = zoomFactor >= maximumZoom;
-            zoomResetButton.disabled = zoomFactor === 1;
-            zoomLevel.textContent = `${Math.round(zoomFactor * 100)}%`;
         }
 
-        zoomOutButton.addEventListener('click', () => {
-            zoomFactor = Math.max(minimumZoom, zoomFactor / 1.2);
-            updateViewSettings();
-        });
-        zoomInButton.addEventListener('click', () => {
-            zoomFactor = Math.min(maximumZoom, zoomFactor * 1.2);
-            updateViewSettings();
-        });
-        zoomResetButton.addEventListener('click', () => {
-            zoomFactor = 1;
-            updateViewSettings();
-        });
-
-        updateViewSettings();
-        window.addEventListener('resize', updateViewSettings);
+        updateViewportScale();
+        window.addEventListener('resize', updateViewportScale);
         if (window.visualViewport) {
-            window.visualViewport.addEventListener('resize', updateViewSettings);
+            window.visualViewport.addEventListener('resize', updateViewportScale);
         }
 
     </script>
