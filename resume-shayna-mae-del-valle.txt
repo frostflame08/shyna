@@ -1,5 +1,5 @@
 SHAYNA MAE E. DEL VALLE
-Digital Operations & Automation Specialist
+Virtual Assistant
 Santa Maria, Bulacan, Philippines
 Phone / WhatsApp: +63 935 333 3306
 Email: delvalleshaynamae@gmail.com
@@ -7,71 +7,61 @@ LinkedIn: https://www.linkedin.com/in/shayna-del-valle-5985b3243/
 Portfolio: https://frostflame08.github.io/ShyPortfolio/
 
 PROFESSIONAL SUMMARY
-Digital Operations & Automation Specialist with 5+ years of professional experience across executive assistance, CRM management, marketing operations, and business administration.
+Virtual Assistant with 5+ years of professional experience in administrative support, property management, appointment setting, CRM management, and business operations. Hands-on experience building GoHighLevel funnels, configuring CRM workflows, researching and validating property data, coordinating tenant and client communication, and booking appointments.
 
-Experienced in GoHighLevel automation, lead nurturing, appointment booking, digital advertising support, AI-powered customer engagement, and marketing conversion tracking.
-
-Combines strong organizational, communication, and problem-solving skills with hands-on experience in managing multiple client accounts, streamlining business processes, and supporting international teams across healthcare, real estate, hospitality, and digital marketing.
-
-CORE EXPERTISE
-Administrative support and correspondence | GoHighLevel CRM and workflow automation | Lead nurturing and appointment booking | Email and SMS campaigns | Digital advertising operations support | Conversion tracking and marketing analytics | AI chatbot configuration | Landing pages and lead generation funnels | Business operations and project coordination | SOPs, workflow testing, and quality assurance
+CORE SERVICES
+General virtual assistance: email and inbox management, calendar management, administrative support, data entry, online research, CRM management, and task and project coordination.
+Property management: property research and validation, listing management, client and tenant communication, property records, and administrative support.
+Appointment setting and cold calling: B2B and B2C cold calls, inbound and outbound calls, lead generation and prospecting, qualification, appointment setting and scheduling, objection handling, sales script execution, lead nurturing and follow-ups, CRM and pipeline management, and database reactivation.
+Funnel building: landing pages, lead capture forms, booking funnels, thank-you pages, and funnel integrations.
+GoHighLevel automation: workflows, SMS and email follow-up sequences, CRM and pipeline setup, calendar automation, triggers, tags, custom fields, testing, and troubleshooting.
 
 PROFESSIONAL EXPERIENCE
 
 GoHighLevel CRM & Automation Specialist | October 2024 - June 2026
-- Built landing pages and sales funnels using GoHighLevel.
-- Configured calendars, forms, pipelines, CRM contacts, opportunities, and automated lead-nurturing workflows.
-- Managed CRM records and supported clients with GoHighLevel setup and optimization.
+- Built landing pages and funnels using GoHighLevel.
+- Configured calendars, forms, pipelines, CRM contacts, opportunities, and automated follow-up workflows.
+- Maintained CRM records and supported clients with GoHighLevel setup and optimization.
 
-B2B Lead Generation & Appointment Setter | December 2025 - April 2026
-- Conducted outbound calls and qualified prospects through decision-maker identification.
-- Scheduled sales appointments and maintained lead, follow-up, and CRM records.
-- Followed up with prospects through phone, email, and SMS while meeting daily activity and appointment KPIs.
-
-Healthcare Marketing & Patient Coordinator | February 2025 - March 2026
-- Managed patient inquiries, appointment scheduling, CRM records, and follow-up communications.
-- Supported Meta Ads lead follow-up and coordinated patient communication across phone, email, and SMS.
-- Improved appointment coordination and supported consistent patient outreach.
-
-Travel Consultant | September 2025 - February 2026
-- Booked domestic and international flights using Amadeus GDS.
-- Arranged hotels, travel itineraries, reservations, confirmations, and travel documents.
-- Assisted clients with booking changes and maintained accurate travel records.
+Appointment Setter & Cold Caller | December 2025 - April 2026
+- Conducted B2B and B2C cold calls, qualified prospects, and identified decision-makers.
+- Followed sales scripts, handled objections, scheduled appointments, and maintained CRM pipeline records.
+- Nurtured and followed up with prospects through phone, email, and SMS.
 
 Real Estate Virtual Assistant | November 2023 - December 2025
-- Generated and qualified seller and investor leads and scheduled acquisition appointments.
-- Researched properties using Land ID, LandInsight, and Redfin and verified lead-generation data.
-- Maintained CRM pipelines and supported property and guest communications.
+- Generated seller and investor leads through outbound cold calling, qualified property owners, and scheduled acquisition appointments.
+- Researched properties using Land ID, LandInsight, and Redfin and verified property data.
+- Maintained CRM pipelines and supported property and guest communication.
 
 Property Manager | September 2021 - October 2025
 - Managed residential and commercial property operations, tenant coordination, and property upkeep.
-- Used Buildium for rent tracking, lease management, maintenance coordination, and financial reporting.
-- Oversaw rent collection, inspections, vendor coordination, and outstanding balances.
+- Used Buildium for rent tracking, lease management, maintenance coordination, and financial records.
+- Coordinated inspections, vendors, and tenant inquiries.
 
 Operations Manager | April 2022 - October 2024
-- Managed daily operations for a remote virtual assistant team.
-- Supervised recruitment, onboarding, staff training, scheduling, quality assurance, and team performance.
-- Developed SOPs and monitored KPIs and client project requirements.
+- Managed daily operations for a remote Virtual Assistant team.
+- Coordinated scheduling, client requirements, and project tasks.
+- Developed SOPs and supported quality assurance and team coordination.
 
 Vacation Rental Virtual Front Desk & Property Manager | September 2021 - April 2022
-- Managed Airbnb listings, pricing, calendars, reservations, and guest communications.
+- Managed Airbnb listings, booking calendars, reservations, and guest communication.
 - Coordinated check-ins, check-outs, cleaners, maintenance personnel, and vendors.
-- Resolved guest concerns and supported smooth operations across multiple rental properties.
+- Supported day-to-day operations for multiple vacation rental properties.
 
-SELECTED PROJECT EXPERIENCE
-- CRM automation and database reactivation: segmented contact journeys, appointment booking, reminders, email/SMS follow-up, and opt-out handling.
-- AI engagement, landing pages, and integrations: configured chatbot guidance and handoff, created lead forms and booking journeys, connected CRM platforms, and tested workflows.
-- Digital advertising and analytics: supported Meta and Google campaign setup, creative and lead-form publishing, conversion tracking, and campaign updates.
-- Administrative and multi-client operations: coordinated communications, tasks, deadlines, SOPs, operational reports, and quality checks.
+SELECTED RELEVANT EXPERIENCE
+- GoHighLevel CRM workflows, calendars, forms, pipelines, and automated lead follow-up.
+- Landing pages, lead capture forms, thank-you pages, booking connections, and funnel testing.
+- Property research, data verification, listing and booking calendar updates, and tenant or guest communication.
+- B2B/B2C cold calling, lead qualification, appointment scheduling, prospect follow-ups, and CRM record maintenance.
+- CRM database reactivation, appointment reminders, and lead-nurturing sequences.
+- Administrative coordination across client requests, schedules, tasks, deadlines, and quality checks.
 
 EDUCATION
 Bachelor of Science in Tourism Management | 2022
 Laguna State Polytechnic University - San Pablo City Campus
 
 TOOLS & PLATFORMS
-CRM/Automation: GoHighLevel, PatientFlo, ManyChat, Jotform, JaneApp, Twilio
-AI: ChatGPT, Claude AI, Claude Code
-Marketing/Analytics: Meta Ads Manager, Google Ads, Canva, Instantly, MillionVerifier, Google Tag Manager, Google Analytics 4, Meta Pixel, WhatConverts
-Web/Funnels: GoHighLevel Website and Funnel Builder, Netlify
-Business/Productivity: ClickUp, Hubstaff, PandaDoc, Google Workspace, Google Calendar, Gmail, Microsoft Office, Excel, Word
-Additional tools: Buildium, Land ID, LandInsight, Redfin, Amadeus GDS, Airbnb
+CRM and automation: GoHighLevel, Twilio
+Property management and research: Buildium, Land ID, LandInsight, Redfin, Airbnb
+Forms and funnels: GoHighLevel Website and Funnel Builder, Jotform
+Business and productivity: Google Workspace, Google Calendar, Gmail, Microsoft Office, Excel, Word, ClickUp
