@@ -254,17 +254,50 @@
                     </article>
                 </div>
 
+                <div class="project-videos" aria-label="Video project samples">
+                    <article class="project-video">
+                        <div class="project-video__heading">
+                            <span class="project-type">Video project</span>
+                            <h3>Elation Benyi v2</h3>
+                        </div>
+                        <div class="project-video__player">
+                            <video controls preload="metadata" playsinline aria-label="Play Elation Benyi v2">
+                                <source src="video/Elation%20Benyi%20v2.mp4" type="video/mp4">
+                                Your browser does not support embedded video. <a href="video/Elation%20Benyi%20v2.mp4">Open the video file</a>.
+                            </video>
+                        </div>
+                        <p class="project-video__download"><a href="video/Elation%20Benyi%20v2.mp4" download>Download video</a></p>
+                    </article>
+                    <article class="project-video">
+                        <div class="project-video__heading">
+                            <span class="project-type">Video project</span>
+                            <h3>Elation Zumana Recap v2</h3>
+                        </div>
+                        <div class="project-video__player">
+                            <video controls preload="metadata" playsinline aria-label="Play Elation Zumana Recap v2">
+                                <source src="video/Elation%20Zumana%20Recap%20v2.mp4" type="video/mp4">
+                                Your browser does not support embedded video. <a href="video/Elation%20Zumana%20Recap%20v2.mp4">Open the video file</a>.
+                            </video>
+                        </div>
+                        <p class="project-video__download"><a href="video/Elation%20Zumana%20Recap%20v2.mp4" download>Download video</a></p>
+                    </article>
+                </div>
+
                 <article class="client-review">
-                    <div class="client-review__visual">
-                        <img src="images/jessie-client-review.jpg" alt="Client conversation review from Jessie" loading="lazy">
-                    </div>
-                    <div class="client-review__copy">
-                        <span class="project-type">Client review</span>
-                        <blockquote>
-                            “Working with Shy was great. She was always so efficient and if she didn’t know something, she’d ask questions or problem solve and find a way.”
-                        </blockquote>
-                        <p class="client-review__author">Jessie</p>
-                        <p class="client-review__summary">Recognized for strong design work in Canva, excellent training receptiveness, and consistent lead conversion through phone and text message communication.</p>
+                    <button class="client-review__trigger" type="button" aria-expanded="false" aria-controls="client-review-message" aria-label="Open client review from Jessie">
+                        <span class="client-review__envelope">
+                            <span class="client-review__flap" aria-hidden="true"></span>
+                            <span class="client-review__stars" aria-hidden="true">★★★★★</span>
+                            <span class="client-review__label">Client Review</span>
+                            <span class="client-review__prompt">Jessie’s message · Click to open</span>
+                            <span class="client-review__arrow" aria-hidden="true">➜</span>
+                        </span>
+                    </button>
+                    <div class="client-review__reveal" id="client-review-message" aria-hidden="true" inert>
+                        <figure class="client-review__letter">
+                            <img src="images/jessie-client-review.jpg" alt="Jessie’s client review: Working with Shy was great. She was always so efficient and if she didn’t know something, she’d ask questions or problem solve and find a way. Shy is also great on Canva with a keen design eye. She was receptive to training and one of our best lead converters over the phone and through text messages." loading="lazy">
+                            <figcaption>Jessie · Client review</figcaption>
+                        </figure>
                     </div>
                 </article>
             </div>
@@ -343,6 +376,20 @@
     </footer>
     <script>
         document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        const clientReview = document.querySelector('.client-review');
+        const clientReviewTrigger = clientReview?.querySelector('.client-review__trigger');
+        const clientReviewMessage = clientReview?.querySelector('.client-review__reveal');
+
+        if (clientReview && clientReviewTrigger && clientReviewMessage) {
+            clientReviewTrigger.addEventListener('click', () => {
+                const isOpening = clientReviewTrigger.getAttribute('aria-expanded') !== 'true';
+                clientReviewTrigger.setAttribute('aria-expanded', String(isOpening));
+                clientReview.classList.toggle('is-open', isOpening);
+                clientReviewMessage.setAttribute('aria-hidden', String(!isOpening));
+                clientReviewMessage.inert = !isOpening;
+            });
+        }
 
         const navLinks = Array.from(document.querySelectorAll('.site-nav a'));
         const sections = document.querySelectorAll('main > section[id]');

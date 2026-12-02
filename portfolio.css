@@ -584,57 +584,241 @@ summary:focus-visible {
     color: var(--dark-text);
 }
 
-.client-review {
+.project-videos {
     display: grid;
-    grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.15fr);
-    gap: clamp(1.5rem, 4vw, 3rem);
-    align-items: center;
-    margin-top: 2.5rem;
-    padding: clamp(1.1rem, 3vw, 1.8rem);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    margin-top: 2rem;
+}
+
+.project-video {
+    min-width: 0;
+    padding: clamp(1rem, 2.5vw, 1.4rem);
     border: 1px solid var(--line);
     border-radius: 6px;
     background: var(--cream);
 }
 
-.client-review__visual {
-    overflow: hidden;
-    border: 1px solid rgba(166, 106, 66, 0.18);
-    border-radius: 5px;
-    background: #fff;
+.project-video__heading {
+    margin-bottom: 0.8rem;
 }
 
-.client-review__visual img {
-    width: 100%;
-    max-height: 520px;
-    object-fit: cover;
-    object-position: top center;
+.project-video__heading .project-type {
+    margin-bottom: 0.2rem;
 }
 
-.client-review__copy {
-    max-width: 560px;
-}
-
-.client-review__copy blockquote {
-    margin: 0.35rem 0 1.1rem;
+.project-video__heading h3 {
+    margin: 0;
     color: var(--espresso);
     font-family: "Playfair Display", Georgia, serif;
-    font-size: clamp(1.35rem, 2.6vw, 2rem);
+    font-size: 1.2rem;
     font-weight: 500;
     line-height: 1.35;
 }
 
-.client-review__author {
-    margin: 0 0 0.35rem;
+.project-video__player {
+    display: flex;
+    min-height: 180px;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--chocolate);
+}
+
+.project-video__player video {
+    display: block;
+    width: 100%;
+    max-height: min(70svh, 640px);
+    background: var(--chocolate);
+    object-fit: contain;
+}
+
+.project-video__download {
+    margin: 0.65rem 0 0;
+    color: var(--secondary-text);
+    font-size: 0.78rem;
+    text-align: right;
+}
+
+.project-video__download a {
     color: var(--brown);
-    font-size: 0.86rem;
     font-weight: 700;
 }
 
-.client-review__summary {
-    margin: 0;
+.client-review {
+    margin-top: 3rem;
+}
+
+.client-review__trigger {
+    display: block;
+    width: min(100%, 680px);
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    text-align: center;
+}
+
+.client-review__trigger:focus-visible {
+    outline: 3px solid var(--brown);
+    outline-offset: 6px;
+}
+
+.client-review__envelope {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    min-height: 230px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    overflow: hidden;
+    padding: 2.5rem clamp(1.2rem, 5vw, 3rem);
+    border: 1px solid rgba(166, 106, 66, 0.36);
+    border-radius: 10px;
+    background: linear-gradient(145deg, #fff8f0, #ead5c2);
+    box-shadow: 0 12px 28px rgba(47, 29, 22, 0.12);
+    perspective: 900px;
+    transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.client-review__envelope::before {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(145deg, transparent 49.7%, rgba(166, 106, 66, 0.2) 50%, transparent 50.4%);
+    clip-path: polygon(0 0, 50% 53%, 100% 0, 100% 100%, 0 100%);
+    content: "";
+    pointer-events: none;
+}
+
+.client-review__flap {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 2;
+    height: 58%;
+    background: linear-gradient(160deg, #f8e9da, #dfc0a5);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    transition: transform 600ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.client-review__stars,
+.client-review__label,
+.client-review__prompt {
+    position: relative;
+    z-index: 3;
+}
+
+.client-review__stars {
+    color: #d09326;
+    font-family: Arial, sans-serif;
+    font-size: clamp(1.55rem, 4vw, 2.15rem);
+    letter-spacing: 0.16em;
+    line-height: 1;
+    text-shadow: 0 2px 5px rgba(94, 58, 12, 0.24);
+}
+
+.client-review__label {
+    color: var(--espresso);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(1.25rem, 3vw, 1.65rem);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.client-review__prompt {
     color: var(--secondary-text);
-    font-size: 0.86rem;
-    line-height: 1.65;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.client-review__arrow {
+    position: absolute;
+    z-index: 4;
+    top: 50%;
+    right: clamp(1rem, 3vw, 1.8rem);
+    color: var(--brown);
+    font-size: 2rem;
+    line-height: 1;
+    transform: translateY(-50%);
+}
+
+.client-review__trigger:hover .client-review__envelope {
+    transform: translateY(-5px);
+    box-shadow: 0 17px 34px rgba(47, 29, 22, 0.18);
+}
+
+.client-review__trigger:hover .client-review__arrow {
+    animation: review-arrow-nudge 650ms ease-in-out infinite alternate;
+}
+
+.client-review.is-open .client-review__flap {
+    transform: rotateX(180deg);
+}
+
+.client-review__reveal {
+    display: grid;
+    grid-template-rows: 0fr;
+    margin-top: 0;
+    opacity: 0;
+    transition: grid-template-rows 650ms cubic-bezier(0.2, 0.75, 0.25, 1), margin-top 350ms ease, opacity 300ms ease;
+}
+
+.client-review.is-open .client-review__reveal {
+    grid-template-rows: 1fr;
+    margin-top: 1.6rem;
+    opacity: 1;
+}
+
+.client-review__letter {
+    width: min(100%, 700px);
+    min-height: 0;
+    justify-self: center;
+    overflow: hidden;
+    margin: 0;
+    padding: clamp(0.7rem, 2vw, 1rem);
+    border: 1px solid rgba(166, 106, 66, 0.2);
+    border-radius: 7px;
+    background: #fff;
+    box-shadow: 0 10px 28px rgba(47, 29, 22, 0.1);
+    transform: translateY(-16px) scale(0.97);
+    transition: transform 500ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.client-review.is-open .client-review__letter {
+    transform: translateY(0) scale(1);
+}
+
+.client-review__letter img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 3px;
+}
+
+.client-review__letter figcaption {
+    padding-top: 0.65rem;
+    color: var(--secondary-text);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-align: right;
+}
+
+@keyframes review-arrow-nudge {
+    from {
+        transform: translate(0, -50%);
+    }
+
+    to {
+        transform: translate(9px, -50%);
+    }
 }
 
 .workflow-feature-card {
@@ -1172,8 +1356,7 @@ body.workflow-modal-open {
     .project-grid,
     .card-grid,
     .tools-grid,
-    .industry-list,
-    .client-review {
+    .industry-list {
         grid-template-columns: 1fr;
     }
 
