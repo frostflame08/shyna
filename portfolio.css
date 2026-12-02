@@ -586,7 +586,7 @@ summary:focus-visible {
 
 .project-videos {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
     margin-top: 2rem;
 }
@@ -618,17 +618,20 @@ summary:focus-visible {
 
 .project-video__player {
     display: flex;
-    min-height: 180px;
+    width: min(100%, 320px);
     justify-content: center;
     overflow: hidden;
+    margin-inline: auto;
     border-radius: 4px;
     background: var(--chocolate);
 }
 
 .project-video__player video {
     display: block;
-    width: 100%;
-    max-height: min(70svh, 640px);
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: min(50svh, 420px);
     background: var(--chocolate);
     object-fit: contain;
 }
@@ -1601,6 +1604,7 @@ body.workflow-modal-open {
     .about-grid,
     .skills-list,
     .project-grid,
+    .project-videos,
     .card-grid,
     .tools-grid,
     .industry-list {
