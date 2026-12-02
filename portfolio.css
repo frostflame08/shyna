@@ -1604,11 +1604,19 @@ body.workflow-modal-open {
     .about-grid,
     .skills-list,
     .project-grid,
-    .project-videos,
     .card-grid,
     .tools-grid,
     .industry-list {
         grid-template-columns: 1fr;
+    }
+
+    .project-videos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+    }
+
+    .project-video {
+        padding: 0.65rem;
     }
 
     .service-card {
@@ -1664,8 +1672,8 @@ body.workflow-modal-open {
     }
 
     .workflow-feature-card {
-        grid-template-columns: 1fr;
-        gap: 1rem;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: 0.5rem;
     }
 
     .workflow-modal__toolbar h2 {
