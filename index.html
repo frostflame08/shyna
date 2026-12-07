@@ -2,15 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=1280, initial-scale=1, minimum-scale=0.25, maximum-scale=3, user-scalable=yes">
-    <script>
-        (() => {
-            const viewport = document.querySelector('meta[name="viewport"]');
-            const screenWidth = Math.max(1, window.screen.width || window.innerWidth);
-            const scale = Math.min(1, screenWidth / 1280);
-            viewport.content = `width=1280, initial-scale=${scale.toFixed(3)}, minimum-scale=${(scale * 0.6).toFixed(3)}, maximum-scale=${(scale * 3).toFixed(3)}, user-scalable=yes`;
-        })();
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Shayna Mae Del Valle is a Virtual Assistant specializing in general assistance, property management, B2B/B2C cold calling and appointment setting, funnel building, and GoHighLevel automation.">
     <meta name="keywords" content="Virtual Assistant, Property Management, B2B Cold Calling, B2C Cold Calling, Appointment Setting, Funnel Building, GoHighLevel Automation">
     <meta name="theme-color" content="#1a110d">
@@ -720,21 +712,6 @@
                     revealObserver.observe(section);
                 });
             }
-        }
-
-        const viewportMeta = document.querySelector('meta[name="viewport"]');
-
-        function updateViewportScale() {
-            const screenWidth = Math.max(1, window.screen.width || window.innerWidth);
-            const baseScale = Math.min(1, screenWidth / 1280);
-            const viewportContent = `width=1280, initial-scale=${baseScale.toFixed(3)}, minimum-scale=${(baseScale * 0.6).toFixed(3)}, maximum-scale=${(baseScale * 3).toFixed(3)}, user-scalable=yes`;
-            if (viewportMeta.content !== viewportContent) viewportMeta.content = viewportContent;
-        }
-
-        updateViewportScale();
-        window.addEventListener('resize', updateViewportScale);
-        if (window.visualViewport) {
-            window.visualViewport.addEventListener('resize', updateViewportScale);
         }
 
     </script>
