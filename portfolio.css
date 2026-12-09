@@ -469,6 +469,10 @@ summary:focus-visible {
     text-transform: uppercase;
 }
 
+.project-sample-link {
+    margin-top: 1rem;
+}
+
 .project-card details {
     margin-top: 0.85rem;
     padding-top: 0.7rem;
