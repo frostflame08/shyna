@@ -941,6 +941,12 @@ summary:focus-visible {
     margin-top: 0;
 }
 
+.workflow-projects > .workflow-project-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - 0.625rem);
+    justify-self: center;
+}
+
 .workflow-project-card {
     display: flex;
     min-width: 0;
@@ -1545,6 +1551,10 @@ body.workflow-modal-open {
     .workflow-projects {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.5rem;
+    }
+
+    .workflow-projects > .workflow-project-card:last-child:nth-child(odd) {
+        width: calc(50% - 0.25rem);
     }
 
     .project-video {

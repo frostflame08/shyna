@@ -240,7 +240,7 @@
 
                 <div class="section-heading">
                     <h2>GoHighLevel automation spotlight</h2>
-                    <p>A closer look at two hands-on CRM workflows, shown side by side.</p>
+                    <p>Three hands-on CRM workflows, arranged side by side for a closer look.</p>
                 </div>
                 <div class="workflow-projects" aria-label="GoHighLevel workflow samples">
                     <article class="project-card workflow-project-card">
@@ -288,6 +288,30 @@
                             </div>
                             <div class="workflow-actions">
                                 <button class="button button-primary workflow-open" data-workflow-id="facebook" type="button" disabled>View Full Workflow</button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card workflow-project-card">
+                        <div class="workflow-feature-copy">
+                            <span class="project-type">GoHighLevel / CRM automation</span>
+                            <h3>Contact Form Submitted</h3>
+                            <p>Routes agreement and mediation form submissions, applies tags, creates or updates opportunities, and continues with task and notification steps.</p>
+                        </div>
+                        <div class="workflow-feature-preview">
+                            <div class="workflow-preview">
+                                <div class="workflow-preview__viewport">
+                                    <iframe
+                                        id="contact-workflow-preview-viewer"
+                                        class="workflow-viewer workflow-viewer--preview"
+                                        title="Compact preview of the Contact Form Submitted workflow"
+                                        loading="lazy"
+                                        referrerpolicy="no-referrer"
+                                    ></iframe>
+                                    <p class="workflow-preview__status" id="contact-workflow-preview-status" role="status">Loading workflow preview…</p>
+                                </div>
+                            </div>
+                            <div class="workflow-actions">
+                                <button class="button button-primary workflow-open" data-workflow-id="contact-form" type="button" disabled>View Full Workflow</button>
                             </div>
                         </div>
                     </article>
@@ -599,6 +623,17 @@
                 previewFrame: document.getElementById('facebook-workflow-preview-viewer'),
                 status: document.getElementById('facebook-workflow-preview-status'),
                 openButton: document.querySelector('[data-workflow-id="facebook"]'),
+                xml: '',
+                previewLoaded: false
+            },
+            {
+                id: 'contact-form',
+                title: 'Contact Form Submitted',
+                source: 'Shayna_Contact_Form_Workflow.drawio',
+                viewbox: { x: 0, y: 0, width: 1840, height: 1870, border: 20 },
+                previewFrame: document.getElementById('contact-workflow-preview-viewer'),
+                status: document.getElementById('contact-workflow-preview-status'),
+                openButton: document.querySelector('[data-workflow-id="contact-form"]'),
                 xml: '',
                 previewLoaded: false
             }
